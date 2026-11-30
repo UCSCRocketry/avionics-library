@@ -608,7 +608,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C000000"
+		(property "LCSC Part #" ""
 			(at -1.778 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -638,7 +638,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -10.16 3.81 0)
 				(length 2.54)
 				(name "3Vo"
