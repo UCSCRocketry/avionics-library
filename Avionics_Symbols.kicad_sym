@@ -10067,6 +10067,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" ""
+			(at 10.414 48.768 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "ki_keywords" "Arm Cortex-M33 STM32H5 STM32H5x2"
 			(at 0 0 0)
 			(show_name no)
