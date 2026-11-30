@@ -10045,7 +10045,7 @@
 				(justify right)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32h562rg.pdf"
 			(at 25.908 49.022 0)
 			(show_name no)
 			(do_not_autoplace no)
