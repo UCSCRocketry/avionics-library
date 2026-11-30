@@ -2107,7 +2107,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C000000"
+		(property "LCSC Part #" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2260,7 +2260,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin output line
 				(at -10.16 -1.27 0)
 				(length 2.54)
 				(name "MISO"
@@ -2278,7 +2278,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin input line
 				(at -10.16 1.27 0)
 				(length 2.54)
 				(name "MOSI"
