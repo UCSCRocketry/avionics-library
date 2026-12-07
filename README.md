@@ -172,6 +172,21 @@ These footprint/model assets retain the KiCad library CC-BY-SA 4.0 license
 with its design-use exception; see [license notice](docs/licenses/kicad-libraries-LICENSE.md).
 
 
+The `LM66200DRLR` symbol follows TI's [LM66200 datasheet](https://www.ti.com/lit/ds/symlink/lm66200.pdf),
+Table 5-1: VIN1 is pad 3, VIN2 pad 6, active-low ON pad 4, and open-drain
+ST pad 8. VOUT pads 2/7 and ground pads 1/5 are stacked with hidden passive
+secondary pins so both physical pads receive their explicitly wired net.
+ST needs an external pull-up; ON must be low to enable the device.
+
+Its local footprint and STEP model are copies of KiCad's `SOT-583-8`
+[footprint](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_TO_SOT_SMD.pretty/SOT-583-8.kicad_mod)
+and [model](https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-583-8.step),
+renamed with a project-relative model path and TI datasheet metadata.
+The land pattern matches TI's DRL0008A example: 0.67 x 0.30 mm pads,
+0.50 mm pitch, and 1.48 mm between pad-column centers. The KiCad library
+license and design-use exception apply to these assets; see the
+[license notice](docs/licenses/kicad-libraries-LICENSE.md).
+
 The `AO3400A` and `1N5819WS` symbol graphics are adapted from the official
 KiCad symbol libraries; they retain references to KiCad's standard SOT-23 and
 SOD-323 footprints. Source library: https://gitlab.com/kicad/libraries/kicad-symbols.
