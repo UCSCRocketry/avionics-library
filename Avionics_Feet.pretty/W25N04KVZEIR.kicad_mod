@@ -16,7 +16,7 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25N04KVxxIR_U_RevC_2-7-22.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Description" ""
+	(property "Description" "WSON-8 8x6mm, exposed pad 3.4x4.3mm"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
