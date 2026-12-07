@@ -152,6 +152,26 @@ C411291 entry; its land pattern and pinout were checked against the Ebyte
 datasheet and the reviewed upstream KiCad footprint.
 Source libraries: https://lceda.cn/ and https://easyeda.com.
 
+The `E22-400M33S` reuses the existing `E22-400M22S` symbol layout, with
+pad 10 changed from GND to a second VCC connection. Its pinout was checked
+against the [Ebyte manual](https://www.cdebyte.com/pdf-down.aspx?id=3667).
+Both VCC pads 9 and 10 must connect to the supply; pad 10 is a hidden passive
+pin stacked on the visible VCC pin so they export to the same net. All other
+pin numbers retain the M22S mapping. The supply range is 3.3-5.5 V and the
+logic level is 3.3 V; the manual specifies at least 5 V for full output power
+and a typical transmit current of 1.2 A.
+
+Its 24 x 38.5 mm footprint and approximate STEP model are adapted from
+Tage Kristensen's E22-400M30S assets, which also cover the M33S package:
+[footprint source](https://gitlab.com/tk20dk/kicad-footprints/-/blob/E22-400M22S/RF_Module.pretty/E22-400M30S.kicad_mod),
+[model source](https://gitlab.com/tk20dk/kicad-packages3D/-/blob/E22-400M22S/RF_Module.3dshapes/E22-400M30S.step).
+Changes rename the assets, update the module metadata, and use a
+project-relative model path. The land pattern was checked against the
+manufacturer's top-view pad numbering, 2.54 mm pitch, and 7.60 mm gap.
+These footprint/model assets retain the KiCad library CC-BY-SA 4.0 license
+with its design-use exception; see [license notice](docs/licenses/kicad-libraries-LICENSE.md).
+
+
 The `AO3400A` and `1N5819WS` symbol graphics are adapted from the official
 KiCad symbol libraries; they retain references to KiCad's standard SOT-23 and
 SOD-323 footprints. Source library: https://gitlab.com/kicad/libraries/kicad-symbols.
