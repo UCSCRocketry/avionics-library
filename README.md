@@ -191,6 +191,22 @@ The `AO3400A` and `1N5819WS` symbol graphics are adapted from the official
 KiCad symbol libraries; they retain references to KiCad's standard SOT-23 and
 SOD-323 footprints. Source library: https://gitlab.com/kicad/libraries/kicad-symbols.
 
+The `W25N04KVZEIR` symbol and WSON-8 footprint follow Winbond's
+[datasheet](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25N04KVxxIR_U_RevC_2-7-22.pdf),
+sections 3.1/3.2 and 10.1. This is 4 Gbit (512 MiB) SLC SPI/Quad-SPI NAND,
+with a 2.7-3.6 V supply. IO0-IO3 are bidirectional; CS, WP, and HOLD
+are active low. LCSC ordering code: C5342170.
+
+The 8 x 6 mm body uses 1.27 mm terminal pitch and a 3.4 x 4.3 mm exposed
+pad. Pad 9 (`EP`) is a library land-pattern number, not a ninth signal:
+Winbond specifies that the central metal pad is internally unconnected and
+may float or connect to GND. The symbol exposes it independently; avoid
+exposed vias beneath it. The footprint is adapted from KiCad's
+[WSON land pattern](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_SON.pretty/WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm.kicad_mod)
+under the [KiCad library license](docs/licenses/kicad-libraries-LICENSE.md).
+The original branch's STEP model is restored; its body, terminals, exposed
+pad, and pin-1 orientation were checked against the package drawing.
+
 ## Contribution workflow
 
 `avionics-library` is the canonical source for shared symbols, footprints, and
