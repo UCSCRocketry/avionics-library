@@ -28,9 +28,9 @@ def pins(block):
 
 class W25N04KVTests(unittest.TestCase):
     def test_manufacturer_pinout_and_quad_spi_types(self):
-        expected = {'1': '~{CS}', '2': 'DO/IO1', '3': '~{WP}/IO2',
-                    '4': 'GND', '5': 'DI/IO0', '6': 'CLK',
-                    '7': '~{HOLD}/IO3', '8': 'VCC', '9': 'EP'}
+        expected = {'1': '~{CS}', '2': 'DO/IO_{1}', '3': '~{WP}/IO_{2}',
+                    '4': 'GND', '5': 'DI/IO_{0}', '6': 'CLK',
+                    '7': '~{HOLD}/IO_{3}', '8': 'VCC', '9': 'EP'}
         self.assertEqual(dict(merge.pins(symbol())), expected)
         types = {re.search(r'\(number "([^"]+)"', pin).group(1):
                  pin.split()[1] for pin in pins(symbol())}

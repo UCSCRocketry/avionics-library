@@ -18036,7 +18036,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -9.144 9.906 0)
+			(at -6.35 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18046,7 +18046,7 @@
 			)
 		)
 		(property "Value" "W25N04KVZEIR"
-			(at 3.048 9.906 0)
+			(at 7.62 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18101,7 +18101,7 @@
 		)
 		(symbol "W25N04KVZEIR_0_1"
 			(rectangle
-				(start -10.16 8.636)
+				(start -7.62 10.16)
 				(end 10.16 -10.16)
 				(stroke
 					(width 0.254)
@@ -18112,9 +18112,9 @@
 				)
 			)
 		)
-		(symbol "W25N04KVZEIR_1_0"
+		(symbol "W25N04KVZEIR_1_1"
 			(pin input line
-				(at -12.7 1.27 0)
+				(at -10.16 7.62 0)
 				(length 2.54)
 				(name "~{CS}"
 					(effects
@@ -18132,9 +18132,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at -12.7 -6.35 0)
+				(at -10.16 0 0)
 				(length 2.54)
-				(name "DO/IO1"
+				(name "DO/IO_{1}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -18150,9 +18150,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 12.7 -2.54 180)
+				(at -10.16 -2.54 0)
 				(length 2.54)
-				(name "~{WP}/IO2"
+				(name "~{WP}/IO_{2}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -18168,7 +18168,7 @@
 				)
 			)
 			(pin power_in line
-				(at 12.7 -6.35 180)
+				(at 0 -12.7 90)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -18186,9 +18186,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 12.7 5.08 180)
+				(at -10.16 2.54 0)
 				(length 2.54)
-				(name "DI/IO0"
+				(name "DI/IO_{0}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -18204,7 +18204,7 @@
 				)
 			)
 			(pin input line
-				(at -12.7 -2.54 0)
+				(at -10.16 5.08 0)
 				(length 2.54)
 				(name "CLK"
 					(effects
@@ -18222,9 +18222,9 @@
 				)
 			)
 			(pin bidirectional line
-				(at 12.7 1.27 180)
+				(at -10.16 -5.08 0)
 				(length 2.54)
-				(name "~{HOLD}/IO3"
+				(name "~{HOLD}/IO_{3}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -18240,7 +18240,7 @@
 				)
 			)
 			(pin power_in line
-				(at -12.7 5.08 0)
+				(at 0 12.7 270)
 				(length 2.54)
 				(name "VCC"
 					(effects
@@ -18257,10 +18257,24 @@
 					)
 				)
 			)
-
-			(pin passive line (at 12.7 -8.89 180) (length 2.54)
-                (name "EP" (effects (font (size 1.27 1.27))))
-                (number "9" (effects (font (size 1.27 1.27)))))
+			(pin passive line
+				(at 2.54 -12.7 90)
+				(length 2.54)
+				(name "EP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 		)
 		(embedded_fonts no)
 	)
