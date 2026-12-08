@@ -197,6 +197,11 @@ sections 3.1/3.2 and 10.1. This is 4 Gbit (512 MiB) SLC SPI/Quad-SPI NAND,
 with a 2.7-3.6 V supply. IO0-IO3 are bidirectional; CS, WP, and HOLD
 are active low. LCSC ordering code: C5342170.
 
+Its symbol layout is adapted from KiCad's `Memory_Flash:W25Q32JVZP`,
+with SPI signals on the left, VCC above, and independent GND/EP below.
+The W25N HOLD pin label omits the W25Q-only RESET function. These symbol
+graphics retain the [KiCad library license](docs/licenses/kicad-libraries-LICENSE.md).
+
 The 8 x 6 mm body uses 1.27 mm terminal pitch and a 3.4 x 4.3 mm exposed
 pad. Pad 9 (`EP`) is a library land-pattern number, not a ninth signal:
 Winbond specifies that the central metal pad is internally unconnected and
