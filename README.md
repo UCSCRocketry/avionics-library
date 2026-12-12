@@ -152,9 +152,65 @@ C411291 entry; its land pattern and pinout were checked against the Ebyte
 datasheet and the reviewed upstream KiCad footprint.
 Source libraries: https://lceda.cn/ and https://easyeda.com.
 
+The `E22-400M33S` reuses the existing `E22-400M22S` symbol layout, with
+pad 10 changed from GND to a second VCC connection. Its pinout was checked
+against the [Ebyte manual](https://www.cdebyte.com/pdf-down.aspx?id=3667).
+Both VCC pads 9 and 10 must connect to the supply; pad 10 is a hidden passive
+pin stacked on the visible VCC pin so they export to the same net. All other
+pin numbers retain the M22S mapping. The supply range is 3.3-5.5 V and the
+logic level is 3.3 V; the manual specifies at least 5 V for full output power
+and a typical transmit current of 1.2 A.
+
+Its 24 x 38.5 mm footprint and approximate STEP model are adapted from
+Tage Kristensen's E22-400M30S assets, which also cover the M33S package:
+[footprint source](https://gitlab.com/tk20dk/kicad-footprints/-/blob/E22-400M22S/RF_Module.pretty/E22-400M30S.kicad_mod),
+[model source](https://gitlab.com/tk20dk/kicad-packages3D/-/blob/E22-400M22S/RF_Module.3dshapes/E22-400M30S.step).
+Changes rename the assets, update the module metadata, and use a
+project-relative model path. The land pattern was checked against the
+manufacturer's top-view pad numbering, 2.54 mm pitch, and 7.60 mm gap.
+These footprint/model assets retain the KiCad library CC-BY-SA 4.0 license
+with its design-use exception; see [license notice](docs/licenses/kicad-libraries-LICENSE.md).
+
+
+The `LM66200DRLR` symbol follows TI's [LM66200 datasheet](https://www.ti.com/lit/ds/symlink/lm66200.pdf),
+Table 5-1: VIN1 is pad 3, VIN2 pad 6, active-low ON pad 4, and open-drain
+ST pad 8. VOUT pads 2/7 and ground pads 1/5 are stacked with hidden passive
+secondary pins so both physical pads receive their explicitly wired net.
+ST needs an external pull-up; ON must be low to enable the device.
+
+Its local footprint and STEP model are copies of KiCad's `SOT-583-8`
+[footprint](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_TO_SOT_SMD.pretty/SOT-583-8.kicad_mod)
+and [model](https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-583-8.step),
+renamed with a project-relative model path and TI datasheet metadata.
+The land pattern matches TI's DRL0008A example: 0.67 x 0.30 mm pads,
+0.50 mm pitch, and 1.48 mm between pad-column centers. The KiCad library
+license and design-use exception apply to these assets; see the
+[license notice](docs/licenses/kicad-libraries-LICENSE.md).
+
 The `AO3400A` and `1N5819WS` symbol graphics are adapted from the official
 KiCad symbol libraries; they retain references to KiCad's standard SOT-23 and
 SOD-323 footprints. Source library: https://gitlab.com/kicad/libraries/kicad-symbols.
+
+The `W25N04KVZEIR` symbol and WSON-8 footprint follow Winbond's
+[datasheet](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25N04KVxxIR_U_RevC_2-7-22.pdf),
+sections 3.1/3.2 and 10.1. This is 4 Gbit (512 MiB) SLC SPI/Quad-SPI NAND,
+with a 2.7-3.6 V supply. IO0-IO3 are bidirectional; CS, WP, and HOLD
+are active low. LCSC ordering code: C5342170.
+
+Its symbol layout is adapted from KiCad's `Memory_Flash:W25Q32JVZP`,
+with SPI signals on the left, VCC above, and independent GND/EP below.
+The W25N HOLD pin label omits the W25Q-only RESET function. These symbol
+graphics retain the [KiCad library license](docs/licenses/kicad-libraries-LICENSE.md).
+
+The 8 x 6 mm body uses 1.27 mm terminal pitch and a 3.4 x 4.3 mm exposed
+pad. Pad 9 (`EP`) is a library land-pattern number, not a ninth signal:
+Winbond specifies that the central metal pad is internally unconnected and
+may float or connect to GND. The symbol exposes it independently; avoid
+exposed vias beneath it. The footprint is adapted from KiCad's
+[WSON land pattern](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Package_SON.pretty/WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm.kicad_mod)
+under the [KiCad library license](docs/licenses/kicad-libraries-LICENSE.md).
+The original branch's STEP model is restored; its body, terminals, exposed
+pad, and pin-1 orientation were checked against the package drawing.
 
 ## Contribution workflow
 
